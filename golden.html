@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crested Eagle .Co — Premium Sportswear</title>
+  <meta name="description" content="Crested Eagle .Co — premium sportswear. Black & gold theme." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-dark:#070607;
+      --bg-mid:#111010;
+      --gold-1:#ffd36b;
+      --gold-2:#ffb200;
+      --muted:#b3b6bd;
+      --card:rgba(255,255,255,0.03);
+      --glass:rgba(255,255,255,0.02);
+      --radius:14px;
+      --max-width:1200px;
+    }
+
+    /* ---------- base reset ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:#fff;
+      background:
+        radial-gradient(800px 400px at 10% 10%, rgba(255,180,40,0.03), transparent 10%),
+        linear-gradient(180deg, var(--bg-dark) 0%, #0b0a0a 40%, var(--bg-mid) 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.35;
+    }
+
+    /* container */
+    .wrap{
+      max-width:var(--max-width);
+      margin: 22px auto;
+      padding: 22px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    /* ---------- header ---------- */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      box-shadow:0 10px 40px rgba(0,0,0,0.6);
+      position:sticky;
+      top:12px;
+      z-index:50;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;color:inherit;
+    }
+
+    .logo-box{
+      width:64px;height:64px;border-radius:12px;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;
+      background: linear-gradient(135deg, rgba(255,215,0,0.12), rgba(255,255,255,0.02));
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    }
+    .logo-box img{width:100%;height:100%;object-fit:contain;display:block}
+
+    .brand h1 {
+  background: linear-gradient(90deg, #FFD700, #FFB700);
+  background-clip: text;              /* Standard property */
+  -webkit-background-clip: text;      /* Chrome/Safari */
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+    .brand .tagline{font-size:12px;color:var(--muted);margin-top:4px}
+
+    nav.nav{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    /* nav button base */
+    .nav-btn{
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px 16px;
+      color:var(--gold-1);
+      font-weight:700;
+      text-decoration:none;
+      border:2px solid var(--gold-1);
+      border-radius:10px;
+      background: linear-gradient(145deg,#0b0b0b,#141313);
+      transition: all .35s ease;
+      text-transform:uppercase;
+      letter-spacing:0.6px;
+      overflow:hidden;
+      min-width:84px;
+    }
+
+    /* sweep */
+    .nav-btn::before{
+      content:"";
+      position:absolute;top:0;left:-80%;width:60%;height:100%;
+      background:linear-gradient(120deg,transparent,rgba(255,255,255,0.55),transparent);
+      transform:skewX(-25deg);
+      transition:left .9s ease;
+      pointer-events:none;
+    }
+    .nav-btn:hover::before{ left:130% }
+    .nav-btn:hover{
+      background:linear-gradient(90deg,var(--gold-1),var(--gold-2));
+      color:#111;
+      box-shadow:0 0 28px rgba(255,200,60,0.9), 0 0 44px rgba(255,180,40,0.35);
+      transform:translateY(-3px);
+    }
+
+    #signinBtn{ cursor:pointer; border-color:var(--gold-2) }
+
+    /* ---------- hero ---------- */
+    .hero{
+      margin-top:6px;
+      display:flex;
+      gap:22px;
+      padding:28px;
+      border-radius:12px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      box-shadow:0 18px 60px rgba(0,0,0,0.6);
+      align-items:center;
+      justify-content:space-between;
+    }
+    .hero-left{flex:1}
+    .hero-left h2{font-size:2.25rem;margin:0 0 10px 0;line-height:1.02}
+    .hero-left p{color:var(--muted);margin:0 0 14px 0}
+    .hero-cta{display:flex;gap:12px}
+
+    .btn{ padding:12px 18px;border-radius:12px;border:0;font-weight:700;cursor:pointer }
+    .btn-primary{ background: linear-gradient(90deg,var(--gold-1),var(--gold-2)); color:#111; box-shadow:0 10px 30px rgba(255,180,40,0.12) }
+    .btn-ghost{ background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04) }
+
+    /* ---------- product grid ---------- */
+    main{ margin-top:18px }
+    .product-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:20px;
+      margin-top:18px;
+    }
+    @media (max-width:1100px){ .product-grid{ grid-template-columns: repeat(2,1fr) } .hero{flex-direction:column} }
+    @media (max-width:680px){ .product-grid{ grid-template-columns: 1fr } header{flex-direction:column;align-items:flex-start} .nav{width:100%;justify-content:flex-start} }
+
+    .card{
+      background:var(--card); border-radius:12px; padding:14px;
+      display:flex; flex-direction:column; gap:10px;
+      border:1px solid rgba(255,255,255,0.02);
+      transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s ease;
+      position:relative; overflow:visible;
+    }
+    .card:hover{ transform: translateY(-8px); box-shadow: 0 28px 60px rgba(0,0,0,0.65) }
+
+    .thumb{ width:100%; height:220px; border-radius:10px; overflow:hidden; background:linear-gradient(135deg,#0a0a0b,#0b0b0c); display:flex; align-items:center; justify-content:center }
+    .thumb img{ width:100%; height:100%; object-fit:cover; display:block; transition: transform .5s ease }
+    .card:hover .thumb img{ transform: scale(1.06) }
+
+    .meta{ display:flex; justify-content:space-between; align-items:center; gap:12px }
+    .title{ font-weight:700; font-size:1.02rem; margin:0; color:#fff }
+    .price{ font-weight:800; color:var(--gold-1) }
+
+    .actions{ display:flex; gap:8px; margin-top:auto; flex-wrap:wrap }
+
+    /* ---------- buttons (pro gold) ---------- */
+    .small-btn{
+      padding:9px 12px; border-radius:10px; border:0; cursor:pointer; font-weight:700;
+      position:relative; overflow:hidden; min-width:92px;
+      background: linear-gradient(145deg,#0b0b0b,#141313); color:var(--gold-1);
+      transition: transform .28s ease, box-shadow .28s ease, background .28s ease;
+    }
+    /* light sweep */
+    .small-btn::after{
+      content:""; position:absolute; top:0; left:-90%; width:60%; height:100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
+      transform: skewX(-25deg); transition: left .7s ease; pointer-events:none;
+    }
+    .small-btn:hover::after{ left:130% }
+
+    .small-btn.buy-now{
+      background: linear-gradient(90deg,var(--gold-1),var(--gold-2));
+      color:#111; box-shadow: 0 8px 34px rgba(255,180,40,0.12);
+    }
+    .small-btn.add{ box-shadow:0 6px 18px rgba(255,180,40,0.08) }
+    .small-btn.quick{ background: linear-gradient(145deg,#e6e7e8,#d7d7d7); color:#111; border:1px solid #9fa1a3 }
+
+    /* button hover stronger */
+    .small-btn:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 12px 38px rgba(0,0,0,0.5), 0 0 22px rgba(255,180,40,0.25);
+    }
+
+    /* subtle product card gold rim on hover */
+    .card::before{
+      content:""; position:absolute; inset:0; border-radius:12px; pointer-events:none;
+      box-shadow:0 0 0 0 rgba(255,180,40,0);
+      transition: box-shadow .35s ease;
+    }
+    .card:hover::before{
+      box-shadow: 0 6px 40px rgba(255,160,30,0.06);
+    }
+
+    /* ---------- Quick & Sign modals ---------- */
+    .modal{ display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+      background: rgba(2,2,2,0.6); align-items:center; justify-content:center; z-index:1200; backdrop-filter: blur(6px); }
+    .modal.open{ display:flex; }
+    .modal-box{
+      width:min(920px,96%); background: linear-gradient(180deg,#0b0b0b,#121212); border-radius:12px;
+      padding:18px; position:relative; box-shadow: 0 28px 80px rgba(0,0,0,0.7); border:1px solid rgba(255,255,255,0.03);
+    }
+    .modal-close{ position:absolute; right:12px; top:10px; background:transparent; border:0; color:var(--muted); font-size:20px; cursor:pointer }
+
+    .q-img{ height:320px;border-radius:10px; background:#0b0b0b; display:flex; align-items:center; justify-content:center; overflow:hidden }
+    .q-img img{ width:100%; height:100%; object-fit:cover }
+
+    /* sign-in button success glow */
+    .signed{
+      animation: glowPulse 1.5s ease-in-out 3;
+      background: linear-gradient(90deg,var(--gold-1),var(--gold-2)) !important;
+      color:#111 !important;
+      box-shadow: 0 0 40px rgba(255,200,60,0.9);
+    }
+    @keyframes glowPulse{
+      0%,100%{ box-shadow: 0 0 12px rgba(255,200,60,0.4) }
+      50%{ box-shadow: 0 0 40px rgba(255,200,60,1) }
+    }
+
+    /* footer */
+    footer{ margin-top:28px; padding:22px; border-radius:12px; text-align:center; background:linear-gradient(90deg, rgba(255,255,255,0.01), transparent) }
+    footer .muted{ color:var(--muted) }
+
+    /* small screens */
+    @media (max-width:520px){
+      .brand h1{ font-size:1rem }
+      .logo-box{ width:50px; height:50px }
+      header{ padding:12px }
+      .hero-left h2{ font-size:28px }
+    }
+    /* 🦅 CRESTED EAGLE ULTRA GOLD BUTTONS */
+button, .nav-btn, .gold-btn {
+  position: relative;
+  display: inline-block;
+  padding: 12px 28px;
+  margin: 8px;
+  border: 2px solid #FFD700;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #1a1a1a, #111);
+  color: #FFD700;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* Hover Glow + Movement */
+button:hover, .nav-btn:hover, .gold-btn:hover {
+  background: linear-gradient(90deg, #FFD700, #FFB700, #FFD700);
+  color: #111;
+  border-color: #FFEA00;
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 1),
+              0 0 50px rgba(255, 215, 0, 0.6);
+}
+
+/* Reflection Sweep */
+button::before, .nav-btn::before, .gold-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.7), transparent);
+  transform: skewX(-20deg);
+  transition: 0.7s;
+}
+
+button:hover::before, .nav-btn:hover::before, .gold-btn:hover::before {
+  left: 125%;
+}
+
+/* Gentle Gold Pulse Animation */
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.4); }
+  50% { box-shadow: 0 0 35px rgba(255, 215, 0, 0.8); }
+}
+button, .nav-btn, .gold-btn {
+  animation: goldPulse 3s infinite ease-in-out;
+}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- HEADER -->
+    <header role="banner" aria-label="Main header">
+      <a class="brand" href="index.html" aria-label="Crested Eagle Home">
+        <div class="logo-box"><img src="logo.png" alt="Crested Eagle Logo"></div>
+        <div>
+          <h1>Crested Eagle</h1>
+          <div class="tagline">Soar Above Ordinary</div>
+        </div>
+      </a>
+
+      <nav class="nav" role="navigation" aria-label="Primary">
+        <a class="nav-btn" href="#">Home</a>
+        <a class="nav-btn" href="#">About</a>
+        <a class="nav-btn" href="#">Contact</a>
+        <button id="signinBtn" class="nav-btn" aria-haspopup="dialog" aria-controls="signinModal">Sign In</button>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" role="region" aria-label="Featured">
+      <div class="hero-left">
+        <h2>Premium sportswear — built for champions</h2>
+        <p>Performance fabrics, clean design, and unmatched comfort. Shop our limited drops and flagship gear.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary">Shop Now</button>
+          <button class="btn btn-ghost">Discover More</button>
+        </div>
+      </div>
+      <aside style="width:360px">
+        <div style="background:linear-gradient(180deg,var(--gold-1),var(--gold-2));padding:18px;border-radius:12px;color:#071226;font-weight:800;text-align:center">Crested Drop</div>
+        <div style="margin-top:12px;color:var(--muted)">Limited edition pieces — claim yours before they fly away.</div>
+      </aside>
+    </section>
+
+    <!-- PRODUCTS -->
+    <main>
+      <h2 style="margin-top:18px">Featured Sportswear</h2>
+      <section class="product-grid" id="productGrid" aria-live="polite">
+        <!-- 9 product cards (images/sw1.jpg ... sw9.jpg) -->
+        <!-- 1 -->
+        <article class="card">
+          <div class="thumb"><img src="gym.jpg" alt="T shirt"></div>
+          <div class="meta"><h3 class="title">BEST FOR GYM</h3><div class="price">$79.99</div></div>
+          <p class="muted" style="margin:0;font-size:0.9rem">Lightweight, breathable performance Shirt.</p>
+          <div class="actions">
+            <button class="small-btn quick" data-id="1">Quick View</button>
+            <button class="small-btn add" data-id="1">Add to Cart</button>
+            <button class="small-btn buy-now" data-id="1">Buy Now</button>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="card">
+          <div class="thumb"><img src="gym2.jpg" alt="Sprint Tee"></div>
+          <div class="meta"><h3 class="title">for gym</h3><div class="price">$29.99</div></div>
+          <p class="muted" style="margin:0;font-size:0.9rem">Moisture-wicking training shirt.</p>
+          <div class="actions">
+            <button class="small-btn quick" data-id="2">Quick View</button>
+            <button class="small-btn add" data-id="2">Add to Cart</button>
+            <button class="small-btn buy-now" data-id="2">Buy Now</button>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="card">
+          <div class="thumb"><img src="gym3.jpg" alt="Performance Shirt"></div>
+          <div class="meta"><h3 class="title">Performance Shirt for GYM</h3><div class="price">$39.99</div></div>
+          <p class="muted" style="margin:0;font-size:0.9rem">Stretch-fit shirt.</p>
+          <div class="actions">
+            <button class="small-btn quick" data-id="3">Quick View</button>
+            <button class="small-btn add" data-id="3">Add to Cart</button>
+            <button class="small-btn buy-now" data-id="3">Buy Now</button>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="card">
+          <div class="thumb"><img src="shirt.jpg" alt="Shirt"></div>
+          <div class="meta"><h3 class="title">Suitable for gym</h3><div class="price">$129.99</div></div>
+          <p class="muted" style="margin:0;font-size:0.9rem">Soft and comfortable.</p>
+          <div class="actions">
+            <button class="small-btn quick" data-id="4">Quick View</button>
+            <button class="small-btn add" data-id="4">Add to Cart</button>
+            <button class="small-btn buy-now" data-id="4">Buy Now</button>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card">
+          <div class="thumb"><img src="Eagle1.jpg" alt="Ultra performance"></div>
+          <div class="meta"><h3 class="title">Comfortable Shirt</h3><div class="price">$19.99</div></div>
+          <p class="muted" style="margin:0;font-size:0.9rem">Blister-resistant performance Shirt.</p>
+          <div class="actions">
+            <button class="small-btn quick" data-id="5">Quick View</button>
+            <button class="small-btn add" data-id="5">Add to Cart</button>
+            <button class="small-btn buy-now" data-id="5">Buy Now</button>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card">
+          <div class="thumb"><img src="Eagle2.jpg" alt="Training T shirt"></div>
+          <div class="meta"><h3 class="title">Training Shirt</h3><div class="price">$69.99</div></div>
+          <p class="muted" style="margin:0;font-size:0.9rem">Compression support for intense sessions.</p>
+          <div class="actions">
+            <button class="small-btn quick" data-id="6">Quick View</button>
+            <button class="small-btn add" data-id="6">Add to Cart</button>
+            <button class="small-btn buy-now" data-id="6">Buy Now</button>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="card">
+          <div class="thumb"><img src="ultimate2.jpg" alt="Shirt"></div>
+          <div class="meta"><h3 class="title">Shirt</h3><div class="price">$139.99</div></div>
+          <p class="muted" style="margin:0;font-size:0.9rem">Lightweight cushioning with stable Smoothness.</p>
+          <div class="actions">
+            <button class="small-btn quick" data-id="7">Quick View</button>
+            <button class="small-btn add" data-id="7">Add to Cart</button>
+            <button class="small-btn buy-now" data-id="7">Buy Now</button>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="card">
+          <div class="thumb"><img src="backpack.jpg" alt="Gym Bag"></div>
+          <div class="meta"><h3 class="title">Gym Bag</h3><div class="price">$59.99</div></div>
+          <p class="muted" style="margin:0;font-size:0.9rem">Durable & water-resistant with compartments.</p>
+          <div class="actions">
+            <button class="small-btn quick" data-id="8">Quick View</button>
+            <button class="small-btn add" data-id="8">Add to Cart</button>
+            <button class="small-btn buy-now" data-id="8">Buy Now</button>
+          </div>
+        </article>
+
+        <!-- 9 -->
+        <article class="card">
+          <div class="thumb"><img src="undertaker1.jpg" alt="Performance Cap"></div>
+          <div class="meta"><h3 class="title">Performance Shirt</h3><div class="price">$24.99</div></div>
+          <p class="muted" style="margin:0;font-size:0.9rem">Breathable cap with reflective trim.</p>
+          <div class="actions">
+            <button class="small-btn quick" data-id="9">Quick View</button>
+            <button class="small-btn add" data-id="9">Add to Cart</button>
+            <button class="small-btn buy-now" data-id="9">Buy Now</button>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="muted">© 2025 Crested Eagle .Co — Soar Above Ordinary</div>
+      <div style="margin-top:8px;color:var(--muted)">Contact: <a href="mailto:hello@crested-eagle.co" style="color:var(--gold-1)">(hello@crested-eagle.co)</a></div>
+    </footer>
+  </div>
+
+  <!-- SIGN IN MODAL -->
+  <div id="signinModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-box" role="document" aria-labelledby="signinTitle">
+      <button class="modal-close" id="signinClose" aria-label="Close sign-in">✕</button>
+      <h3 id="signinTitle">Sign In to Crested Eagle</h3>
+      <p>Enter your email and password to continue</p>
+      <form id="signinForm" autocomplete="on">
+        <input id="email" type="email" placeholder="Email address" required autocomplete="email" />
+        <input id="password" type="password" placeholder="Password" required autocomplete="current-password" />
+        <button type="submit" class="small-btn buy-now" style="width:100%;margin-top:12px">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div id="quickModal" class="modal" aria-hidden="true" role="dialog">
+    <div class="modal-box" id="quickBox">
+      <button class="modal-close" id="quickClose" aria-label="Close quick view">✕</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center">
+        <div class="q-img" id="qImg"></div>
+        <div>
+          <h3 id="qTitle"></h3>
+          <p id="qDesc" class="muted"></p>
+          <div style="margin-top:14px;font-weight:800;color:var(--gold-1)" id="qPrice"></div>
+          <div style="margin-top:16px;display:flex;gap:8px">
+            <button id="qAdd" class="small-btn add">Add to cart</button>
+            <button id="qBuy" class="small-btn buy-now">Buy now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ========= Data (already rendered in HTML) ========= */
+const products = [
+  {id:1, name:'Shirt for gym', price:'79.99', desc:'Lightweight, breathable performance shirt.', img:'gym.jpg'},
+  {id:2, name:'Shirt for gym', price:'29.99', desc:'Moisture-wicking training Shirt.', img:'gym2.jpg'},
+  {id:3, name:'Performance Shirt', price:'39.99', desc:'Stretch-fit shirt.', img:'gym3.jpg'},
+  {id:4, name:'Gym shirt', price:'129.99', desc:'Soft and comfortable.', img:'shirt.jpg'},
+  {id:5, name:'Comfortable', price:'19.99', desc:'Blister-resistant performance shirt.', img:'Eagle1.jpg'},
+  {id:6, name:'Training Shirt', price:'69.99', desc:'Compression support for intense sessions.', img:'Eagle2.jpg'},
+  {id:7, name:'Shirt', price:'139.99', desc:'Lightweight cushioning with stable Smooth 4k design.', img:'ultimate2.jpg'},
+  {id:8, name:'Gym Bag', price:'59.99', desc:'Durable & water-resistant with compartments.', img:'backpack.jpg'},
+  {id:9, name:'Performance shirt', price:'24.99', desc:'Breathable  with reflective trim.', img:'undertaker1.jpg'}
+];
+
+/* ========= Sign-in modal logic ========= */
+const signinBtn = document.getElementById('signinBtn');
+const signinModal = document.getElementById('signinModal');
+const signinClose = document.getElementById('signinClose');
+const signinForm = document.getElementById('signinForm');
+
+function restoreUser(){
+  const u = localStorage.getItem('ce_user');
+  if(u){
+    signinBtn.classList.add('signed');
+    signinBtn.textContent = `Hello, ${u}`;
+    signinBtn.disabled = false;
+  }
+}
+restoreUser();
+
+signinBtn.addEventListener('click', () => {
+  signinModal.classList.add('open');
+  signinModal.setAttribute('aria-hidden','false');
+  setTimeout(()=> document.getElementById('email').focus(), 40);
+});
+signinClose.addEventListener('click', ()=> {
+  signinModal.classList.remove('open');
+  signinModal.setAttribute('aria-hidden','true');
+});
+window.addEventListener('click', (e)=> { if(e.target === signinModal){ signinModal.classList.remove('open'); signinModal.setAttribute('aria-hidden','true'); }});
+
+signinForm.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value.trim();
+  if(!email || !password){ alert('Please enter email & password'); return; }
+  const username = email.split('@')[0];
+  localStorage.setItem('ce_user', username);
+  signinBtn.classList.add('signed');
+  signinBtn.textContent = `Hello, ${username}`;
+  signinModal.classList.remove('open');
+  signinModal.setAttribute('aria-hidden','true');
+  setTimeout(()=> signinBtn.classList.remove('signed'), 4200);
+});
+
+/* ========= Quick View ========= */
+const quickModal = document.getElementById('quickModal');
+const quickClose = document.getElementById('quickClose');
+const qImg = document.getElementById('qImg');
+const qTitle = document.getElementById('qTitle');
+const qDesc = document.getElementById('qDesc');
+const qPrice = document.getElementById('qPrice');
+const qAdd = document.getElementById('qAdd');
+const qBuy = document.getElementById('qBuy');
+let currentProduct = null;
+
+document.querySelectorAll('.quick').forEach(btn=>{
+  btn.addEventListener('click', (e)=>{
+    const id = +e.target.dataset.id;
+    const p = products.find(x=>x.id===id);
+    if(!p) return;
+    currentProduct = p;
+    qImg.innerHTML = `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;border-radius:8px" />`;
+    qTitle.textContent = p.name;
+    qDesc.textContent = p.desc;
+    qPrice.textContent = '$' + p.price;
+    quickModal.classList.add('open');
+    quickModal.setAttribute('aria-hidden','false');
+  });
+});
+
+quickClose.addEventListener('click', ()=> { quickModal.classList.remove('open'); quickModal.setAttribute('aria-hidden','true'); });
+window.addEventListener('click', (e)=> { if(e.target === quickModal){ quickModal.classList.remove('open'); quickModal.setAttribute('aria-hidden','true'); } });
+
+qAdd.addEventListener('click', ()=> { if(currentProduct){ addToCart(currentProduct); quickModal.classList.remove('open'); } });
+qBuy.addEventListener('click', ()=> { if(currentProduct){ alert('Proceeding to checkout for ' + currentProduct.name); quickModal.classList.remove('open'); } });
+
+/* ========= Add to cart / Buy Now handlers ========= */
+let cart = [];
+function addToCart(product){
+  cart.push(product);
+  // simple cool micro-animation: flash gold on top-right (brief)
+  flashCart();
+  alert(product.name + ' added to cart');
+}
+function flashCart(){
+  // quick visual flash in header: temporarily add class to signinBtn to mimic glow near top
+  signinBtn.classList.add('signed');
+  setTimeout(()=> signinBtn.classList.remove('signed'), 900);
+}
+
+document.querySelectorAll('.add').forEach(btn=>{
+  btn.addEventListener('click', (e)=>{
+    const id = +e.target.dataset.id;
+    const p = products.find(x=>x.id===id);
+    if(p){ addToCart(p); }
+  });
+});
+
+document.querySelectorAll('.buy-now').forEach(btn=>{
+  btn.addEventListener('click', (e)=>{
+    const id = +e.target.dataset.id;
+    const p = products.find(x=>x.id===id);
+    if(p){ alert('Proceeding to checkout for ' + p.name); }
+  });
+});
+
+/* ======= accessibility: close modals with ESC ======= */
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape'){
+    [signinModal, quickModal].forEach(m => { if(m.classList.contains('open')) { m.classList.remove('open'); m.setAttribute('aria-hidden','true'); }});
+  }
+});
+</script>
+</body>
+</html>

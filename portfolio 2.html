@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Black Goku — Portfolio</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1: #020213;
+      --bg-2: #071026;
+      --neon-c: #00f0ff;   /* cyan */
+      --neon-p: #ff00d0;   /* magenta */
+      --muted: #9aa3b2;
+      --glass: rgba(255,255,255,0.03);
+      --card: rgba(255,255,255,0.02);
+      --radius: 14px;
+      --max-width:1100px;
+    }
+
+    /* ========== Reset & base ========== */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background:
+        radial-gradient(800px 400px at 10% 10%, rgba(0,240,255,0.03), transparent 8%),
+        radial-gradient(700px 300px at 90% 80%, rgba(255,0,208,0.02), transparent 8%),
+        linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      color:#eaf6ff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+      line-height:1.45;
+      padding:28px 18px;
+    }
+
+    .container{max-width:var(--max-width);margin:0 auto;display:flex;flex-direction:column;gap:28px}
+
+    /* ========== Header / Nav ========== */
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .logo{
+      display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;
+    }
+    .logo .mark{
+      width:56px;height:56px;border-radius:10px;
+      background:linear-gradient(135deg,var(--neon-c),var(--neon-p));
+      display:flex;align-items:center;justify-content:center;font-family:"Orbitron",sans-serif;
+      color:#041018;font-weight:900;box-shadow:0 8px 40px rgba(0,240,255,0.06);
+      transform:translateZ(0);
+    }
+    .logo h1{font-family:"Orbitron",sans-serif;font-size:20px;margin:0;letter-spacing:-1px}
+    .logo small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+
+    nav.primary{display:flex;gap:8px;align-items:center}
+    .nav-link{
+      text-decoration:none;color:var(--neon-c);padding:8px 12px;border-radius:10px;font-weight:600;
+      border:1px solid rgba(0,240,255,0.08);background:transparent;transition:all .28s;
+    }
+    .nav-link:hover{ color:#00121a;background:linear-gradient(90deg,var(--neon-c),var(--neon-p)); box-shadow:0 8px 40px rgba(0,240,255,0.08); transform:translateY(-3px) }
+
+    /* mobile menu button */
+    .menu-toggle{ display:none; background:transparent;border:1px solid rgba(255,255,255,0.03); padding:8px;border-radius:8px;color:var(--muted) }
+
+    /* ========== Hero ========== */
+    .hero{
+      display:grid;grid-template-columns: 1fr 420px;gap:22px;align-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      padding:28px;border-radius:14px;border:1px solid rgba(255,255,255,0.02);
+      box-shadow: 0 18px 60px rgba(2,6,23,0.6);
+    }
+
+    .hero-left h2{
+      margin:0;font-family:"Orbitron",sans-serif;font-size:42px;line-height:1;
+      background: linear-gradient(90deg,var(--neon-c),var(--neon-p));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      -webkit-text-fill-color:transparent;
+      text-shadow:0 6px 22px rgba(0,240,255,0.06);
+    }
+    .hero-left p{color:var(--muted);margin:12px 0 18px 0;font-size:16px}
+
+    .hero-cta{display:flex;gap:12px;align-items:center}
+    .btn{
+      position:relative;overflow:hidden;padding:12px 20px;border-radius:12px;border:0;font-weight:700;cursor:pointer;
+      color:#011216;background:linear-gradient(90deg,var(--neon-c),var(--neon-p));
+      box-shadow:0 12px 40px rgba(0,240,255,0.08);
+      transition: transform .28s ease, box-shadow .28s ease, filter .28s;
+    }
+    .btn:hover{ transform:translateY(-4px); filter:brightness(1.08) }
+    /* reflection */
+    .btn::after{ content:""; position:absolute; top:0; left:-90%; width:60%; height:100%; transform:skewX(-20deg);
+      background:linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent); transition:left .6s; opacity:0.9}
+    .btn:hover::after{ left:120% }
+
+    /* hero-right image card */
+    .hero-card{
+      border-radius:12px;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      display:flex;flex-direction:column;align-items:center;gap:12px;
+    }
+    .portrait{
+      width:360px;height:360px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);
+      box-shadow:0 18px 60px rgba(0,0,0,0.6);
+      display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#02040a,#001426)
+    }
+    .portrait img{ width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .6s ease }
+    .portrait:hover img{ transform:scale(1.03) }
+
+    /* ========== Sections ========== */
+    section{ padding:8px 0 }
+
+    .section-head{ display:flex; align-items:center; gap:12px; margin-bottom:14px }
+    .section-head h3{ margin:0; font-family:"Orbitron",sans-serif; font-size:18px; background:linear-gradient(90deg,var(--neon-c),var(--neon-p)); -webkit-background-clip:text; color:transparent }
+    .muted{ color:var(--muted) }
+
+    /* skills */
+    .skills{ display:flex; gap:12px; flex-wrap:wrap }
+    .skill{ background:var(--card); padding:10px 14px; border-radius:10px; color:var(--neon-c); font-weight:700; box-shadow:0 8px 30px rgba(0,240,255,0.03) }
+
+    /* projects grid */
+    .grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:18px }
+    .card{
+      background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);
+      transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s;
+      overflow:hidden;
+    }
+    .card:hover{ transform:translateY(-8px); box-shadow:0 30px 60px rgba(0,0,0,0.6) }
+    .card .thumb{ height:180px; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#00111b,#001a25) }
+    .card img{ width:100%; height:100%; object-fit:cover; display:block; transition: transform .5s }
+    .card:hover img{ transform:scale(1.05) }
+    .card h4{ margin:10px 0 6px 0; font-size:16px }
+    .card p{ color:var(--muted); font-size:13px }
+
+    /* project buttons (neon outline) */
+    .outline-btn{
+      padding:8px 12px;border-radius:10px;border:1px solid rgba(0,240,255,0.14); color:var(--neon-c); background:transparent; font-weight:700; cursor:pointer;
+      transition: all .28s;
+    }
+    .outline-btn:hover{ color:#001218; background:linear-gradient(90deg,var(--neon-c),var(--neon-p)); box-shadow:0 10px 40px rgba(0,240,255,0.12); transform:translateY(-4px) }
+
+    /* ========== Quick view modal ========== */
+    .modal{ display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); align-items:center; justify-content:center; z-index:9999; }
+    .modal.open{ display:flex }
+    .modal-box{ width:min(900px,94%); background:linear-gradient(180deg,#071022,#03101a); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03) }
+    .modal-box .m-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:center }
+    .m-thumb{ height:320px; border-radius:10px; overflow:hidden; background:#020812; display:flex; align-items:center; justify-content:center }
+    .m-thumb img{ width:100%; height:100%; object-fit:cover }
+
+    /* ========== contact form ========== */
+    .contact-form{ max-width:680px; background:var(--card); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.02) }
+    .contact-form input, .contact-form textarea{
+      width:100%; padding:12px; margin:8px 0; border-radius:8px; border:none; background:rgba(255,255,255,0.02); color:inherit;
+    }
+    .contact-success{ display:none; color:var(--neon-p); font-weight:700; margin-top:10px }
+
+    /* responsive */
+    @media (max-width:1100px){ .hero{ grid-template-columns: 1fr 360px } .grid{ grid-template-columns: repeat(2,1fr) } }
+    @media (max-width:740px){
+      header{ padding:8px 0 }
+      .hero{ grid-template-columns: 1fr; gap:16px }
+      .portrait{ width:100%; height:320px }
+      .grid{ grid-template-columns: 1fr }
+      .menu-toggle{ display:inline-flex }
+      nav.primary{ display:none }
+      nav.primary.open{ display:flex; position:absolute; top:84px; left:18px; right:18px; background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.6)); padding:12px; border-radius:12px; flex-direction:column; gap:8px }
+    }
+
+    /* accessibility focus */
+    a:focus, button:focus, input:focus { outline: 2px solid rgba(0,240,255,0.18); outline-offset: 2px }
+    /* Neon Purple Futuristic Button */
+.neon-btn {
+  position: relative;
+  padding: 14px 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
+  background: linear-gradient(90deg, #6a00ff, #b400ff);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(180, 0, 255, 0.4);
+}
+
+.neon-btn::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.6s ease;
+  transform: scale(0.8);
+}
+
+.neon-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(180, 0, 255, 0.7), 0 0 45px rgba(180, 0, 255, 0.5);
+}
+
+.neon-btn:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Optional subtle animation glow even when not hovered */
+@keyframes slowPulse {
+  0% { box-shadow: 0 0 12px rgba(180, 0, 255, 0.4); }
+  50% { box-shadow: 0 0 25px rgba(180, 0, 255, 0.7); }
+  100% { box-shadow: 0 0 12px rgba(180, 0, 255, 0.4); }
+}
+.neon-btn {
+  animation: slowPulse 3s infinite ease-in-out;
+}
+/* 🟣 ULTRA PRO NEON BUTTON (Reflect + Shine + Glow) */
+.neon-btn {
+  position: relative;
+  display: inline-block;
+  padding: 14px 36px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(90deg, #6a00ff, #b400ff, #6a00ff);
+  background-size: 200%;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 20px rgba(180, 0, 255, 0.4), inset 0 0 10px rgba(180, 0, 255, 0.4);
+  animation: pulseNeon 3s infinite ease-in-out;
+}
+
+/* ✨ Shiny reflection overlay */
+.neon-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.3), transparent);
+  transform: skewX(-25deg);
+  transition: all 0.5s ease;
+}
+
+/* 💥 Hover effects */
+.neon-btn:hover {
+  background-position: 100%;
+  transform: scale(1.08);
+  box-shadow: 0 0 40px rgba(180, 0, 255, 0.8), 0 0 80px rgba(180, 0, 255, 0.5);
+}
+
+.neon-btn:hover::before {
+  left: 130%;
+  transition: all 0.7s ease;
+}
+
+/* 🌌 Subtle glowing animation */
+@keyframes pulseNeon {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(180, 0, 255, 0.4), inset 0 0 10px rgba(180, 0, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(180, 0, 255, 0.8), inset 0 0 20px rgba(180, 0, 255, 0.5);
+  }
+}
+
+
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <a class="logo" href="#">
+        <div class="mark">BG</div>
+        <div>
+          <h1>Black Goku</h1>
+          <small class="muted">Neon UI & Experience</small>
+        </div>
+      </a>
+
+      <nav class="primary" aria-label="Main navigation">
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav">☰</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home" aria-label="Hero">
+      <div class="hero-left">
+        <h2>Black Goku</h2>
+        <p class="muted">Neon & futuristic UI designer. I craft immersive interfaces with motion, micro-interaction, and pixel-perfect neon styling.</p>
+        <div class="hero-cta">
+          <button class="neon-btn" id="hireBtn">Hire me</button>
+          <button class="neon-btn" id="workBtn">See work</button>
+        </div>
+        <div style="margin-top:18px" class="muted">Based remotely — available for freelance & collaborations.</div>
+      </div>
+
+      <aside class="hero-card" aria-hidden="false">
+        <div class="portrait" aria-hidden="true">
+          <!-- Add your image as images/blackgoku.png -->
+          <img src="Black goku.jpg" alt="Black Goku portrait" onerror="this.style.objectPosition='center';this.style.opacity='.9'">
+        </div>
+        <div style="width:100%;text-align:center">
+          <div style="font-weight:800;color:var(--neon-c)">Featured Project</div>
+          <div class="muted" style="font-size:13px">Neon Dashboard — UX case study</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="aboutTitle">
+      <div class="section-head">
+        <h3 id="aboutTitle">About</h3>
+      </div>
+      <p class="muted" style="max-width:900px">I design futuristic, neon-first interfaces for apps and brands. My focus is on motion-rich experiences, clear information hierarchy, and delighting users with subtle micro-interactions. I specialize in web UI, product design, and front-end craftsmanship.</p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" aria-labelledby="skillsTitle">
+      <div class="section-head"><h3 id="skillsTitle">Skills</h3></div>
+      <div class="skills">
+        <div class="skill">UI / UX</div>
+        <div class="skill">Motion Design</div>
+        <div class="skill">HTML / CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">React</div>
+        <div class="skill">Figma</div>
+        <div class="skill">Accessibility</div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-labelledby="projectsTitle">
+      <div class="section-head"><h3 id="projectsTitle">Projects</h3></div>
+
+      <div class="grid" id="projectsGrid">
+        <!-- Project cards (images placeholders) -->
+        <article class="card" data-id="1">
+          <div class="thumb"><img src="images/p1.jpg" alt="Neon Dashboard"></div>
+          <h4>Neon Dashboard</h4>
+          <p class="muted">A realtime analytics product with neon theming and micro-interactions.</p>
+          <div style="margin-top:12px">
+            <button class="outline-btn" data-quick="1">Quick View</button>
+            <a class="outline-btn" href="#" target="_blank" rel="noopener">Live</a>
+          </div>
+        </article>
+
+        <article class="card" data-id="2">
+          <div class="thumb"><img src="images/p2.jpg" alt="Futuristic Shop"></div>
+          <h4>Futuristic Shop</h4>
+          <p class="muted">E-commerce prototype with animated product cards and checkout flow.</p>
+          <div style="margin-top:12px">
+            <button class="outline-btn" data-quick="2">Quick View</button>
+            <a class="outline-btn" href="#" target="_blank" rel="noopener">Case</a>
+          </div>
+        </article>
+
+        <article class="card" data-id="3">
+          <div class="thumb"><img src="images/p3.jpg" alt="Music Visualizer"></div>
+          <h4>Music Visualizer</h4>
+          <p class="muted">Interactive visuals synced to audio — experimental UI work.</p>
+          <div style="margin-top:12px">
+            <button class="outline-btn" data-quick="3">Quick View</button>
+            <a class="outline-btn" href="#" target="_blank" rel="noopener">Demo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contactTitle">
+      <div class="section-head"><h3 id="contactTitle">Contact</h3></div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <form id="contactForm" class="contact-form" aria-label="Contact form">
+          <input id="cname" type="text" placeholder="Your name" required />
+          <input id="cemail" type="email" placeholder="Email" required />
+          <input id="c subj" type="text" id="csubject" placeholder="Subject" required />
+          <textarea id="cmessage" rows="5" placeholder="Message" required></textarea>
+          <button class="btn" type="submit">Send Message</button>
+          <div class="contact-success" id="contactSuccess">Thanks — message sent (demo).</div>
+        </form>
+
+        <div style="min-width:260px">
+          <div style="background:linear-gradient(90deg,var(--neon-c),var(--neon-p));padding:12px;border-radius:12px;color:#011216;font-weight:800;text-align:center">Let's collaborate</div>
+          <p class="muted" style="margin-top:12px">Email: <a href="mailto:hello@blackgoku.co" style="color:var(--neon-c)">hello@blackgoku.co</a></p>
+          <p class="muted">Location: Remote</p>
+        </div>
+      </div>
+    </section>
+
+    <footer style="text-align:center;margin-top:20px" aria-label="Footer">
+      <div class="muted">© 2025 Black Goku — neon UI & experiences</div>
+    </footer>
+  </div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div id="quickModal" class="modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="qTitle">
+      <button class="modal-close" id="quickClose" aria-label="Close">✕</button>
+      <div class="m-grid">
+        <div class="m-thumb" id="qImg"></div>
+        <div>
+          <h3 id="qTitle">Project</h3>
+          <p id="qDesc" class="muted"></p>
+          <div style="margin-top:12px">
+            <button class="neon-btn" id="qVisit">Open</button>
+            <button class="neon-btn" id="qClose">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Smooth scroll for internal links
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  // Mobile nav toggle
+  const menuBtn = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('nav.primary');
+  menuBtn.addEventListener('click', ()=> {
+    const isOpen = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  // Quick view data (demo)
+  const projects = {
+    1:{title:'Neon Dashboard', desc:'Realtime analytics dashboard with neon theme and subtle motion.', img:'images/p1.jpg', url:'#'},
+    2:{title:'Futuristic Shop', desc:'E-commerce prototype with product animations and checkout flow.', img:'images/p2.jpg', url:'#'},
+    3:{title:'Music Visualizer', desc:'Interactive audio-driven visual experience.', img:'images/p3.jpg', url:'#'}
+  };
+
+  // Quick view modal logic
+  const quickModal = document.getElementById('quickModal');
+  const quickClose = document.getElementById('quickClose');
+  const qImg = document.getElementById('qImg');
+  const qTitle = document.getElementById('qTitle');
+  const qDesc = document.getElementById('qDesc');
+  const qVisit = document.getElementById('qVisit');
+  document.querySelectorAll('[data-quick]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      const id = e.target.getAttribute('data-quick');
+      const p = projects[id];
+      if(!p) return;
+      qImg.innerHTML = '<img src="'+p.img+'" alt="'+p.title+'" style="width:100%;height:100%;object-fit:cover;border-radius:8px" />';
+      qTitle.textContent = p.title;
+      qDesc.textContent = p.desc;
+      qVisit.onclick = ()=> window.open(p.url,'_blank');
+      quickModal.classList.add('open');
+      quickModal.setAttribute('aria-hidden','false');
+    });
+  });
+  quickClose.addEventListener('click', ()=> { quickModal.classList.remove('open'); quickModal.setAttribute('aria-hidden','true') });
+  window.addEventListener('click', e => { if(e.target === quickModal){ quickModal.classList.remove('open'); quickModal.setAttribute('aria-hidden','true') } });
+
+  // Contact form (demo)
+  const contactForm = document.getElementById('contactForm');
+  const contactSuccess = document.getElementById('contactSuccess');
+  contactForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    // Basic validation
+    const name = document.getElementById('cname').value.trim();
+    const email = document.getElementById('cemail').value.trim();
+    const subject = document.getElementById('csubject') ? document.getElementById('csubject').value.trim() : document.getElementById('c subj').value.trim();
+    const message = document.getElementById('cmessage').value.trim();
+    if(!name || !email || !subject || !message){ alert('Please complete all fields'); return; }
+    // Show demo success
+    contactSuccess.style.display = 'block';
+    setTimeout(()=> { contactSuccess.style.display='none'; contactForm.reset(); alert('Thanks — your message was sent (demo).'); }, 1100);
+  });
+
+  // Accessibility: close modals with Esc
+  document.addEventListener('keydown', (e)=> {
+    if(e.key === 'Escape'){
+      if(quickModal.classList.contains('open')){ quickModal.classList.remove('open'); quickModal.setAttribute('aria-hidden','true') }
+    }
+  });
+</script>
+</body>
+</html>
